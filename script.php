@@ -5,18 +5,40 @@
  * @copyright Copyright (C) 2009 - 2019 Astroid Framework.
  * @license   GNU/GPLv2 and later
  */
-use Joomla\Filesystem\File;
+use Joomla\CMS\Factory;
 // no direct access
 defined('_JEXEC') or die;
 
 class astroid_threeInstallerScript {
 
+	/** @var TzTemplateRequirements|null */
+	protected $requirements;
+
 	/**
 	 *
-	 * Function to run before installing the component
+	 * Function to run before installing the template.
+	 * What the template needs is listed in requirements.json. Astroid Framework is downloaded in its latest
+	 * release when it is missing or too old. An Astroid that is new enough is not touched.
+	 *
+	 * @return bool  False stops the installation.
 	 */
 	public function preflight($type, $parent) {
+		if ($type === 'uninstall') {
+			return true;
+		}
 
+		require_once __DIR__ . '/requirements.php';
+
+		$this->requirements = TzTemplateRequirements::fromFile(__DIR__ . '/requirements.json');
+		$open               = $this->requirements->resolve();
+
+		if ($open) {
+			Factory::getApplication()->enqueueMessage($this->requirements->refusal($open), 'error');
+
+			return false;
+		}
+
+		return true;
 	}
 
 	/**
@@ -58,7 +80,9 @@ class astroid_threeInstallerScript {
 	 * Function to run after installing the component
 	 */
 	public function postflight($type, $parent) {
-
+		if ($type !== 'uninstall' && $this->requirements) {
+			echo $this->requirements->report();
+		}
 	}
 
 }

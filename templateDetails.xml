@@ -24,6 +24,8 @@
       <filename>error.php</filename>
       <filename>offline.php</filename>
       <filename>script.php</filename>
+      <filename>requirements.php</filename>
+      <filename>requirements.json</filename>
    </files>
    <media destination="templates/site/astroid_three" folder="media">
       <folder>astroid</folder>

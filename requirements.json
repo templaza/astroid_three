@@ -1,0 +1,16 @@
+{
+  "template": "Astroid Three",
+  "items": [
+    {
+      "name": "Astroid Framework",
+      "type": "library",
+      "element": "astroid",
+      "min": "3.4.0",
+      "level": "required",
+      "auto": true,
+      "update": "https://raw.githubusercontent.com/templaza/astroid-framework/refs/heads/updates/astroid_framework.xml",
+      "url": "https://astroidframe.work/",
+      "for": "The template does not run without it."
+    }
+  ]
+}
